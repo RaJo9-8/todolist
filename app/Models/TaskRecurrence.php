@@ -11,6 +11,7 @@ class TaskRecurrence extends Model
         'repeat_type',
         'repeat_interval',
         'repeat_day',
+        'repeat_time',
         'start_date',
         'end_date',
     ];
@@ -20,6 +21,7 @@ class TaskRecurrence extends Model
         return [
             'start_date' => 'date',
             'end_date' => 'date',
+            'repeat_time' => 'string',
         ];
     }
 

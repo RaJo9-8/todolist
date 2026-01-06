@@ -23,6 +23,7 @@
                                         <th>Deadline</th>
                                         <th>Notes</th>
                                         <th>Attachment</th>
+                                        <th>Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -44,6 +45,21 @@
                                                 @else
                                                     -
                                                 @endif
+                                            </td>
+                                            <td>
+                                                <a href="{{ route('tasks.edit', $task) }}" class="btn btn-sm btn-warning">Edit</a>
+                                                @if($task->status != 'completed')
+                                                    <form action="{{ route('tasks.complete', $task) }}" method="POST" style="display:inline;">
+                                                        @csrf
+                                                        @method('PATCH')
+                                                        <button type="submit" class="btn btn-sm btn-success">Complete</button>
+                                                    </form>
+                                                @endif
+                                                <form action="{{ route('tasks.destroy', $task) }}" method="POST" style="display:inline;">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                                                </form>
                                             </td>
                                         </tr>
                                     @endforeach
